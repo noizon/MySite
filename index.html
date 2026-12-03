@@ -1,32 +1,148 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мой сайт</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We'll help manage your business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    color: white;
-    font-size: 2rem;
-    text-align: center;
-    background: #e53935;
-  }
-  @media (max-width: 768px) {
-    body { background: #1e88e5; }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',Arial,sans-serif;color:#111;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;cursor:default;pointer-events:none;}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+
+header{background:#fff;position:relative;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:'Montserrat',sans-serif;font-weight:600;font-size:44px;color:#bdbdbd;letter-spacing:-1px;line-height:1}
+.burger{background:none;border:0;width:44px;height:44px;display:none;flex-direction:column;justify-content:center;}
+.burger i{display:block;height:3px;background:#111;margin:5px 0;}
+nav ul{display:flex;gap:34px;list-style:none}
+nav a{font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;color:#111;}
+
+.intro{text-align:center;padding:90px 0 60px}
+.intro h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;line-height:1.25;max-width:760px;margin:0 auto 36px}
+.intro p{font-size:18px;line-height:2;max-width:800px;margin:0 auto 34px;color:#333;}
+.credit{font-family:'Montserrat',sans-serif;letter-spacing:2px;font-size:18px;margin-top:40px;}
+.credit a{border-bottom:2px solid #111;}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-bottom:90px}
+.tile{position:relative;aspect-ratio:1 / 1.1;display:flex;flex-direction:column;align-items:center;color:#fff;overflow:hidden;text-align:center;background:#ccc;}
+.tile h2{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:32px;margin-top:12%;position:relative;z-index:2;padding:0 10px;}
+.tile svg{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:38%;height:auto;z-index:2;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.85;}
+
+.tile.photo{background:linear-gradient(135deg,#8c8c8c,#4d4d4d)}
+.tile.photo::before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1);}
+.tile.photo::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1;}
+.tile.photo svg{opacity:.9}
+
+.consult::before{background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop')}
+.invest::before{background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop')}
+.startups::before{background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1000&auto=format&fit=crop')}
+
+.strategy{background:#ec6010}
+.marketing{background:#94c800}
+.crisis{background:#2dccc4}
+.strategy svg,.marketing svg,.crisis svg{opacity:.85}
+
+footer{background:#333;color:#fff;text-align:center;padding:90px 20px 70px}
+footer p{font-size:20px;line-height:2;max-width:900px;margin:0 auto 40px;color:#e0e0e0;}
+footer small{font-size:16px;color:#6f6f6f}
+footer small a{color:#6f6f6f;border-bottom:1px dashed #6f6f6f;}
+
+@media (max-width:991px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .intro h1{font-size:38px}
+  .tile h2{font-size:28px}
+}
+@media (max-width:767px){
+  .burger{display:flex}
+  nav{position:absolute;top:84px;left:0;right:0;background:#fff;border-top:1px solid #eee;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  nav ul{flex-direction:column;gap:0;padding:8px 20px}
+  nav li{border-bottom:1px solid #eee}
+  nav a{display:block;padding:14px 0}
+  .logo{font-size:36px}
+  .intro{padding:60px 0 40px}
+  .intro h1{font-size:30px}
+  .intro p{font-size:16px;line-height:1.7;}
+  .credit{font-size:16px}
+  .tiles{grid-template-columns:1fr;gap:25px;padding-bottom:60px;}
+  .tile{aspect-ratio:1 / 1;}
+  .tile h2{font-size:26px;margin-top:15%;}
+  .tile svg{width:35%;}
+  footer{padding:60px 20px 50px}
+  footer p{font-size:18px}
+}
 </style>
 </head>
 <body>
-  <div id="text">Загрузка...</div>
-  <script>
-    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
-    document.getElementById('text').textContent = isMobile
-  </script>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">logo</div>
+    <div class="burger"><i></i><i></i><i></i></div>
+    <nav id="nav">
+      <ul>
+        <li><a>Home</a></li>
+        <li><a>Services</a></li>
+        <li><a>About</a></li>
+        <li><a>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro" id="about">
+    <div class="wrap">
+      <h1>We'll help manage your business</h1>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa</p>
+      <p class="credit">Images from <a>Freepik</a></p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap tiles">
+
+      <div class="tile photo consult">
+        <h2>Consultations</h2>
+        <svg viewBox="0 0 100 100"><ellipse cx="68" cy="22" rx="18" ry="8"/><path d="M50 22v50c0 4.5 8 8 18 8s18-3.5 18-8V22M50 38c0 4.5 8 8 18 8s18-3.5 18-8M50 55c0 4.5 8 8 18 8s18-3.5 18-8"/><circle cx="34" cy="64" r="24"/><path d="M34 50v28M42 56c-2-3-6-4-9-4-5 0-8 3-8 6 0 8 18 4 18 12 0 3-3 6-9 6-4 0-8-2-10-5"/></svg>
+      </div>
+
+      <div class="tile strategy">
+        <h2>Strategy</h2>
+        <svg viewBox="0 0 100 100"><path d="M35 85h30v-8H35zM42 77V58c0-8-8-12-8-20 0-10 8-18 18-18 8 0 12 4 14 8l4 2c2 0 4 2 4 4s-2 4-4 4h-4l-2 6c0 4 6 8 6 16v17H42z"/><circle cx="46" cy="26" r="1.5"/></svg>
+      </div>
+
+      <div class="tile photo invest">
+        <h2>Investment</h2>
+        <svg viewBox="0 0 100 100"><path d="M18 52a32 32 0 0 1 56-22M82 48a32 32 0 0 1-56 22"/><path d="M62 28l14 3-3 14M38 72l-14-3 3-14"/><path d="M50 30v40M58 40c-2-4-6-6-10-6-6 0-10 3-10 7 0 10 20 5 20 15 0 4-4 7-10 7-5 0-9-2-11-6"/></svg>
+      </div>
+
+      <div class="tile marketing">
+        <h2>Marketing</h2>
+        <svg viewBox="0 0 100 100"><path d="M30 60L22 68c-3 3-3 7 0 10l4 4c3 3 7 3 10 0l8-8M34 54l36-30 12 14-30 36zM36 40l24-20c2-2 6-2 8 0l12 14c2 2 2 6 0 8M44 74l10 10c2 2 6 2 8 0l2-2c2-2 2-6 0-8L54 64"/><path d="M60 8v8M80 14l-5 6M90 30h-8"/></svg>
+      </div>
+
+      <div class="tile photo startups">
+        <h2>Startups</h2>
+        <svg viewBox="0 0 100 100"><path d="M82 14C62 14 44 28 36 46l18 18C72 56 86 38 82 14zM36 46L22 50 12 62l14 2M54 64l-4 14-12 10-2-14"/><circle cx="64" cy="36" r="7"/><path d="M24 76l-10 10M34 84l-6 6"/></svg>
+      </div>
+
+      <div class="tile crisis">
+        <h2>Anti-crisis</h2>
+        <svg viewBox="0 0 100 100"><path d="M14 62h72v28H14z"/><circle cx="50" cy="76" r="7"/><path d="M26 76h6M68 76h6M14 70c6 0 10-4 10-8M86 70c-6 0-10-4-10-8M14 82c6 0 10 4 10 8M86 82c-6 0-10 4-10 8"/><path d="M22 62V26h8v36M38 62V34h8v28M54 62V40h8v28"/><path d="M20 16c28-2 48 4 58 24M78 40l2-10M78 40l-10-2"/></svg>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <p>Sample text. Click to select the text box. Click again or double click to start editing the text.</p>
+  <small><a>HTML Template</a> created with <a>Free Website Builder</a>.</small>
+</footer>
+
 </body>
 </html>
